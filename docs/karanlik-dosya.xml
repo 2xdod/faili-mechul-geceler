@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Faili Meçhul Geceler</title>
+    <link>https://2xdod.github.io/faili-mechul-geceler</link>
+    <language>tr</language>
+    <description>Karanlıkta kalmış gerçek suç dosyaları, çözülemeyen gizemler ve tarihe gömülmüş faili meçhul vakalar. Her hafta yeni bir dosya.</description>
+    <lastBuildDate>Wed, 30 Dec 2026 10:14:38 +0300</lastBuildDate>
+    <atom:link href="https://2xdod.github.io/faili-mechul-geceler/karanlik-dosya.xml" rel="self" type="application/rss+xml" />
+    <itunes:author>Podcast Stüdyosu</itunes:author>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:owner>
+      <itunes:name>Podcast Stüdyosu</itunes:name>
+      <itunes:email>col.pemin534@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://2xdod.github.io/faili-mechul-geceler/cover/karanlik-dosya-artwork-3000.jpg" />
+    <itunes:category text="True Crime" />
+  </channel>
+</rss>

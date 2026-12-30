@@ -1,0 +1,59 @@
+{
+  "show": {
+    "name": "Faili Meçhul Geceler",
+    "slug": "karanlik-dosya",
+    "language": "tr",
+    "category": "True Crime",
+    "author": "Podcast Stüdyosu",
+    "owner_email": "col.pemin534@gmail.com",
+    "explicit": false,
+    "type": "episodic",
+    "target_minutes": 22,
+    "words_per_minute": 150,
+    "cadence": "weekly_monday_00_00_istanbul"
+  },
+  "episodes": [
+    {
+      "number": 1,
+      "title": "Jack the Ripper: Whitechapel Cinayetleri",
+      "pub_date": "2026-09-23",
+      "duration": "25:25",
+      "topic_keywords": ["Jack the Ripper", "Whitechapel", "Londra", "1888"]
+    },
+    {
+      "number": 2,
+      "title": "Boş Çerçeveler: Gardner Müzesi Soygunu",
+      "pub_date": "2026-10-05",
+      "duration": "21:05",
+      "topic_keywords": ["Isabella Stewart Gardner Museum", "Boston", "1990", "sanat soygunu"]
+    },
+    {
+      "number": 3,
+      "title": "Hinterkaifeck: Çiftlikte Kalan Sessizlik",
+      "pub_date": "2026-10-12",
+      "duration": "21:39",
+      "topic_keywords": ["Hinterkaifeck", "Almanya", "1922", "çiftlik cinayeti"]
+    },
+    {
+      "number": 4,
+      "title": "Tylenol Cinayetleri: Kapalı Kutudaki Tehlike",
+      "pub_date": "2026-10-19",
+      "duration": "22:13",
+      "topic_keywords": ["Chicago Tylenol", "1982", "siyanür", "zehirleme"]
+    },
+    {
+      "number": 5,
+      "title": "D. B. Cooper: Uçaktan Sonra Gelen Sessizlik",
+      "pub_date": "2026-10-26",
+      "duration": "22:24",
+      "topic_keywords": ["D. B. Cooper", "1971", "uçak kaçırma", "paraşüt"]
+    },
+    {
+      "number": 6,
+      "title": "Var Olmayan Adres: Julia Wallace Cinayeti",
+      "pub_date": "2026-11-02",
+      "duration": "21:20",
+      "topic_keywords": ["Julia Wallace", "William Herbert Wallace", "Liverpool", "1931", "Menlove Gardens East"]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+episodes_audio/*.wav
+episodes_audio/*.mp3
+voice_samples/*.wav
+!voice_samples/anchor.txt
+docs/cover/raw_cover.png
