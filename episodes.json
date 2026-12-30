@@ -8,9 +8,9 @@
     "owner_email": "col.pemin534@gmail.com",
     "explicit": false,
     "type": "episodic",
-    "target_minutes": 22,
+    "target_minutes": 20,
     "words_per_minute": 150,
-    "cadence": "weekly_monday_00_00_istanbul"
+    "cadence": "twice_weekly_wed_sun_21_00_istanbul"
   },
   "episodes": [
     {
