@@ -18,42 +18,94 @@
       "title": "Jack the Ripper: Whitechapel Cinayetleri",
       "pub_date": "2026-09-23",
       "duration": "25:25",
-      "topic_keywords": ["Jack the Ripper", "Whitechapel", "Londra", "1888"]
+      "topic_keywords": [
+        "Jack the Ripper",
+        "Whitechapel",
+        "Londra",
+        "1888"
+      ]
     },
     {
       "number": 2,
       "title": "Boş Çerçeveler: Gardner Müzesi Soygunu",
       "pub_date": "2026-10-05",
       "duration": "21:05",
-      "topic_keywords": ["Isabella Stewart Gardner Museum", "Boston", "1990", "sanat soygunu"]
+      "topic_keywords": [
+        "Isabella Stewart Gardner Museum",
+        "Boston",
+        "1990",
+        "sanat soygunu"
+      ]
     },
     {
       "number": 3,
       "title": "Hinterkaifeck: Çiftlikte Kalan Sessizlik",
       "pub_date": "2026-10-12",
       "duration": "21:39",
-      "topic_keywords": ["Hinterkaifeck", "Almanya", "1922", "çiftlik cinayeti"]
+      "topic_keywords": [
+        "Hinterkaifeck",
+        "Almanya",
+        "1922",
+        "çiftlik cinayeti"
+      ]
     },
     {
       "number": 4,
       "title": "Tylenol Cinayetleri: Kapalı Kutudaki Tehlike",
       "pub_date": "2026-10-19",
       "duration": "22:13",
-      "topic_keywords": ["Chicago Tylenol", "1982", "siyanür", "zehirleme"]
+      "topic_keywords": [
+        "Chicago Tylenol",
+        "1982",
+        "siyanür",
+        "zehirleme"
+      ]
     },
     {
       "number": 5,
       "title": "D. B. Cooper: Uçaktan Sonra Gelen Sessizlik",
       "pub_date": "2026-10-26",
       "duration": "22:24",
-      "topic_keywords": ["D. B. Cooper", "1971", "uçak kaçırma", "paraşüt"]
+      "topic_keywords": [
+        "D. B. Cooper",
+        "1971",
+        "uçak kaçırma",
+        "paraşüt"
+      ]
     },
     {
       "number": 6,
       "title": "Var Olmayan Adres: Julia Wallace Cinayeti",
       "pub_date": "2026-11-02",
       "duration": "21:20",
-      "topic_keywords": ["Julia Wallace", "William Herbert Wallace", "Liverpool", "1931", "Menlove Gardens East"]
+      "topic_keywords": [
+        "Julia Wallace",
+        "William Herbert Wallace",
+        "Liverpool",
+        "1931",
+        "Menlove Gardens East"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Tamam Shud: Somerton Sahilindeki Kimliksiz Adam",
+      "summary": "1 Aralık 1948 sabahı Avustralya'nın Somerton Sahili'nde etiketleri kesilmiş takım elbisesiyle ölü bulunan bir adam, gizli cebinden çıkan Ömer Hayyam'ın Rubaiyat'ından yırtılmış 'Tamam Shud' notu, çözülemeyen beş satırlık şifre ve 74 yıl sonra gelen şaşırtıcı DNA gerçeği. Carl Webb'in kimliği bulundu ama o gece sahilde ne olduğu hâlâ faili meçhul.",
+      "tags": [
+        "faili meçhul",
+        "true crime",
+        "somerton adamı",
+        "tamam shud",
+        "carl webb",
+        "gizem",
+        "çözülemeyen vakalar",
+        "soğuk vaka"
+      ],
+      "guid": "karanlik-dosya-ep-007",
+      "pub_date": "2026-12-31",
+      "pub_date_rfc2822": "Thu, 31 Dec 2026 07:52:54 +0300",
+      "duration": "14:59",
+      "size_bytes": 15439687,
+      "audio_url": "https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-007/007-tamam-shud-somerton-sahilindeki-kimliksiz-adam.mp3"
     }
   ]
 }

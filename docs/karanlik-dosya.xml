@@ -5,7 +5,7 @@
     <link>https://2xdod.github.io/faili-mechul-geceler</link>
     <language>tr</language>
     <description>Karanlıkta kalmış gerçek suç dosyaları, çözülemeyen gizemler ve tarihe gömülmüş faili meçhul vakalar. Her hafta yeni bir dosya.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 10:14:38 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 07:52:54 +0300</lastBuildDate>
     <atom:link href="https://2xdod.github.io/faili-mechul-geceler/karanlik-dosya.xml" rel="self" type="application/rss+xml" />
     <itunes:author>Podcast Stüdyosu</itunes:author>
     <itunes:type>episodic</itunes:type>
@@ -16,5 +16,16 @@
     </itunes:owner>
     <itunes:image href="https://2xdod.github.io/faili-mechul-geceler/cover/karanlik-dosya-artwork-3000.jpg" />
     <itunes:category text="True Crime" />
+    <item>
+      <title>Tamam Shud: Somerton Sahilindeki Kimliksiz Adam</title>
+      <description>1 Aralık 1948 sabahı Avustralya'nın Somerton Sahili'nde etiketleri kesilmiş takım elbisesiyle ölü bulunan bir adam, gizli cebinden çıkan Ömer Hayyam'ın Rubaiyat'ından yırtılmış 'Tamam Shud' notu, çözülemeyen beş satırlık şifre ve 74 yıl sonra gelen şaşırtıcı DNA gerçeği. Carl Webb'in kimliği bulundu ama o gece sahilde ne olduğu hâlâ faili meçhul.</description>
+      <itunes:summary>1 Aralık 1948 sabahı Avustralya'nın Somerton Sahili'nde etiketleri kesilmiş takım elbisesiyle ölü bulunan bir adam, gizli cebinden çıkan Ömer Hayyam'ın Rubaiyat'ından yırtılmış 'Tamam Shud' notu, çözülemeyen beş satırlık şifre ve 74 yıl sonra gelen şaşırtıcı DNA gerçeği. Carl Webb'in kimliği bulundu ama o gece sahilde ne olduğu hâlâ faili meçhul.</itunes:summary>
+      <itunes:episode>7</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>14:59</itunes:duration>
+      <guid isPermaLink="false">karanlik-dosya-ep-007</guid>
+      <pubDate>Thu, 31 Dec 2026 07:52:54 +0300</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-007/007-tamam-shud-somerton-sahilindeki-kimliksiz-adam.mp3" length="15439687" type="audio/mpeg" />
+    </item>
   </channel>
 </rss>
