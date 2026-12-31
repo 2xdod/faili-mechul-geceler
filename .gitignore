@@ -7,3 +7,5 @@ voice_samples/*.wav
 !voice_samples/anchor.wav
 !voice_samples/anchor.txt
 docs/cover/raw_cover.png
+.env
+.env.*

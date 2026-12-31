@@ -1,0 +1,260 @@
+import argparse
+import concurrent.futures
+import json
+import os
+import re
+import subprocess
+import tempfile
+import time
+import wave
+from pathlib import Path
+
+import imageio_ffmpeg
+from dotenv import load_dotenv
+from google import genai
+from google.genai import types
+from mutagen.id3 import APIC, ID3, TALB, TCON, TIT2, TPE1, TRCK
+from mutagen.mp3 import MP3
+
+ROOT = Path(r"f:\Podcast\Faili_Mechul")
+COVER_JPG = ROOT / "docs" / "cover" / "karanlik-dosya-artwork-3000.jpg"
+DEFAULT_MODEL = "gemini-3.8-flash-tts"
+DEFAULT_VOICE = "Charon"
+
+
+def get_client() -> genai.Client:
+    load_dotenv(ROOT / ".env")
+    api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    if not api_key:
+        raise RuntimeError(
+            "GEMINI_API_KEY bulunamadi! Lutfen f:\\Podcast\\Faili_Mechul\\.env dosyasina "
+            "GEMINI_API_KEY=... seklinde ekleyin."
+        )
+    return genai.Client(
+        api_key=api_key.strip(),
+        http_options=types.HttpOptions(api_version="v1beta"),
+    )
+
+
+def split_chunks(text: str, max_chars: int = 1950) -> list[str]:
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+    chunks: list[str] = []
+    buf = ""
+    for para in paragraphs:
+        para = re.sub(r"\s+", " ", para)
+        if not buf:
+            buf = para
+        elif len(buf) + 2 + len(para) <= max_chars:
+            buf = f"{buf}\n\n{para}"
+        else:
+            chunks.append(buf)
+            buf = para
+    if buf:
+        chunks.append(buf)
+    return chunks
+
+
+def synthesize_chunk(
+    client: genai.Client,
+    text: str,
+    voice: str,
+    model: str,
+    idx: int,
+    total: int,
+    cache_file: Path | None = None,
+    max_retries: int = 4,
+) -> bytes:
+    if cache_file and cache_file.exists() and cache_file.stat().st_size > 1000:
+        audio_bytes = cache_file.read_bytes()
+        dur_s = len(audio_bytes) / (24000 * 2)
+        print(f"  [{idx}/{total}] ONBELLEKTEN {dur_s:.1f}s ses yuklendi")
+        return audio_bytes
+
+    config = types.GenerateContentConfig(
+        response_modalities=["AUDIO"],
+        speech_config=types.SpeechConfig(
+            voice_config=types.VoiceConfig(
+                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice)
+            )
+        ),
+    )
+
+    for attempt in range(1, max_retries + 1):
+        t0 = time.time()
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=text,
+                config=config,
+            )
+            parts = response.candidates[0].content.parts
+            audio_bytes = b"".join(
+                p.inline_data.data
+                for p in parts
+                if getattr(p, "inline_data", None) and p.inline_data.data
+            )
+            if not audio_bytes:
+                raise RuntimeError("Bos ses yaniti dondu.")
+            if cache_file:
+                cache_file.parent.mkdir(parents=True, exist_ok=True)
+                cache_file.write_bytes(audio_bytes)
+            dur_s = len(audio_bytes) / (24000 * 2)
+            print(f"  [{idx}/{total}] {dur_s:.1f}s ses uretildi ({time.time() - t0:.1f}s)")
+            return audio_bytes
+        except Exception as exc:
+            err_str = str(exc)
+            if "INVALID_ARGUMENT" in err_str or "GenerateRequestsPerDay" in err_str:
+                print(f"  [{idx}/{total}] Durdurulan hata: {err_str[:260]}")
+                raise
+            m_delay = re.search(r"retryDelay['\"]?\s*[:=]\s*['\"]?(\d+)", err_str)
+            wait = int(m_delay.group(1)) + 2 if m_delay else min(45, 5 * attempt)
+            print(f"  [{idx}/{total}] Hata (deneme {attempt}/{max_retries}): {err_str[:160]} -> {wait}s bekleniyor")
+            if attempt == max_retries:
+                raise
+            time.sleep(wait)
+    raise RuntimeError("Unreachable")
+
+
+def master_pcm_to_mp3(
+    pcm_chunks: list[bytes],
+    out_mp3: Path,
+    title: str,
+    episode_num: int,
+    pause_sec: float = 0.55,
+) -> dict:
+    sample_rate = 24000
+    silence = b"\x00\x00" * int(sample_rate * pause_sec)
+    joined_pcm = silence.join(pcm_chunks)
+
+    out_mp3.parent.mkdir(parents=True, exist_ok=True)
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+
+    with tempfile.TemporaryDirectory() as tmp:
+        raw_wav = Path(tmp) / "raw.wav"
+        with wave.open(str(raw_wav), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sample_rate)
+            wf.writeframes(joined_pcm)
+
+        subprocess.run(
+            [
+                ffmpeg_exe,
+                "-y",
+                "-i",
+                str(raw_wav),
+                "-af",
+                "highpass=f=75,loudnorm=I=-16:TP=-1.5:LRA=11",
+                "-ar",
+                "44100",
+                "-ac",
+                "1",
+                "-b:a",
+                "128k",
+                str(out_mp3),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+
+    mp3 = MP3(str(out_mp3), ID3=ID3)
+    try:
+        mp3.add_tags()
+    except Exception:
+        pass
+    mp3.tags.add(TIT2(encoding=3, text=title))
+    mp3.tags.add(TPE1(encoding=3, text="Podcast Stüdyosu"))
+    mp3.tags.add(TALB(encoding=3, text="Faili Meçhul Geceler"))
+    mp3.tags.add(TCON(encoding=3, text="Podcast"))
+    mp3.tags.add(TRCK(encoding=3, text=str(episode_num)))
+    if COVER_JPG.exists():
+        mp3.tags.add(
+            APIC(
+                encoding=3,
+                mime="image/jpeg",
+                type=3,
+                desc="Cover",
+                data=COVER_JPG.read_bytes(),
+            )
+        )
+    mp3.save()
+
+    info = MP3(str(out_mp3))
+    dur_s = int(round(info.info.length))
+    duration_fmt = f"{dur_s // 60:02d}:{dur_s % 60:02d}"
+    size_bytes = out_mp3.stat().st_size
+    return {
+        "mp3": str(out_mp3),
+        "duration": duration_fmt,
+        "duration_seconds": dur_s,
+        "size_bytes": size_bytes,
+    }
+
+
+def main():
+    p = argparse.ArgumentParser(description="Gemini API TTS podcast uretici")
+    p.add_argument("--script", required=True, type=Path, help="Senaryo .txt dosyasi")
+    p.add_argument("--out", required=True, type=Path, help="Cikti .mp3 dosyasi (veya --sample icin klasor)")
+    p.add_argument("--title", default="Faili Meçhul Geceler")
+    p.add_argument("--episode", type=int, default=7)
+    p.add_argument("--voice", default=DEFAULT_VOICE, help="Gemini hazir ses adi (orn. Charon, Fenrir, Orus)")
+    p.add_argument("--model", default=DEFAULT_MODEL)
+    p.add_argument("--workers", type=int, default=1, help="Es zamanli istek sayisi (Free Tier icin 1 onerilir)")
+    p.add_argument("--max-chars", type=int, default=1950)
+    p.add_argument(
+        "--sample-voices",
+        default="",
+        help="Virgulle ayrilmis ses adlari icin ilk paragraftan kisa onizleme uret (orn. Charon,Fenrir,Orus)",
+    )
+    args = p.parse_args()
+
+    client = get_client()
+    script_text = args.script.read_text(encoding="utf-8")
+
+    if args.sample_voices:
+        first_para = re.split(r"\n\s*\n", script_text.strip())[0].strip()
+        voices = [v.strip() for v in args.sample_voices.split(",") if v.strip()]
+        args.out.mkdir(parents=True, exist_ok=True)
+        for v in voices:
+            print(f"[SAMPLE] Ses: {v} ...")
+            pcm = synthesize_chunk(client, first_para, v, args.model, 1, 1)
+            out_file = args.out / f"sample_{v.lower()}.mp3"
+            meta = master_pcm_to_mp3([pcm], out_file, f"Test - {v}", args.episode)
+            print(f"  -> {meta['mp3']} ({meta['duration']})")
+        return
+
+    chunks = split_chunks(script_text, max_chars=args.max_chars)
+    safe_model = re.sub(r"[^a-zA-Z0-9_-]+", "_", args.model)
+    cache_dir = args.out.parent / ".cache" / f"{args.out.stem}_{safe_model}_{args.voice}_c{args.max_chars}"
+    print(f"[TTS] {len(script_text.split())} kelime -> {len(chunks)} parca | model={args.model} | ses={args.voice}")
+
+    t_start = time.time()
+    results: list[bytes | None] = [None] * len(chunks)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+        future_map = {
+            pool.submit(
+                synthesize_chunk,
+                client,
+                ch,
+                args.voice,
+                args.model,
+                i + 1,
+                len(chunks),
+                cache_dir / f"chunk_{i + 1:02d}.pcm",
+            ): i
+            for i, ch in enumerate(chunks)
+        }
+        for fut in concurrent.futures.as_completed(future_map):
+            idx = future_map[fut]
+            results[idx] = fut.result()
+
+    pcm_chunks = [r for r in results if r is not None]
+    meta = master_pcm_to_mp3(pcm_chunks, args.out, args.title, args.episode)
+    meta["elapsed_seconds"] = round(time.time() - t_start, 1)
+    print("[TTS] TAMAMLANDI:", json.dumps(meta, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
