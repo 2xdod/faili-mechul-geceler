@@ -5,7 +5,7 @@
     <link>https://2xdod.github.io/faili-mechul-geceler</link>
     <language>tr</language>
     <description>Karanlıkta kalmış gerçek suç dosyaları, çözülemeyen gizemler ve tarihe gömülmüş faili meçhul vakalar. Her hafta yeni bir dosya.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 10:20:18 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 20:38:59 +0300</lastBuildDate>
     <atom:link href="https://2xdod.github.io/faili-mechul-geceler/karanlik-dosya.xml" rel="self" type="application/rss+xml" />
     <itunes:author>Podcast Stüdyosu</itunes:author>
     <itunes:type>episodic</itunes:type>
@@ -16,6 +16,17 @@
     </itunes:owner>
     <itunes:image href="https://2xdod.github.io/faili-mechul-geceler/cover/karanlik-dosya-artwork-3000.jpg" />
     <itunes:category text="True Crime" />
+    <item>
+      <title>Kül Olmayan Gece: Sodder Çocukları</title>
+      <description>24 Aralık 1945 Noel gecesi Batı Virginia'nın Fayetteville kasabasında çıkan yangında iki katlı bir ahşap ev küle döndü. Anne, baba ve dört çocuk kaçmayı başardı; ancak diğer beş kardeşin tek bir kemik parçası bile bulunamadı. Kesilen telefon hattı, kayıp merdiven, çalışmayan kamyonlar, 1949 Smithsonian kazısından çıkan yanmamış omurlar ve 22 yıl sonra Kentucky'den gelen gizemli fotoğraf... Sodder çocukları o gece alevlerde mi kayboldu, yoksa karanlıkta kaçırıldı mı?</description>
+      <itunes:summary>24 Aralık 1945 Noel gecesi Batı Virginia'nın Fayetteville kasabasında çıkan yangında iki katlı bir ahşap ev küle döndü. Anne, baba ve dört çocuk kaçmayı başardı; ancak diğer beş kardeşin tek bir kemik parçası bile bulunamadı. Kesilen telefon hattı, kayıp merdiven, çalışmayan kamyonlar, 1949 Smithsonian kazısından çıkan yanmamış omurlar ve 22 yıl sonra Kentucky'den gelen gizemli fotoğraf... Sodder çocukları o gece alevlerde mi kayboldu, yoksa karanlıkta kaçırıldı mı?</itunes:summary>
+      <itunes:episode>8</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>18:10</itunes:duration>
+      <guid isPermaLink="false">karanlik-dosya-ep-008</guid>
+      <pubDate>Thu, 31 Dec 2026 20:38:59 +0300</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-008/008-kul-olmayan-gece-sodder-cocuklari.mp3" length="18497596" type="audio/mpeg" />
+    </item>
     <item>
       <title>Tamam Shud: Somerton Sahilindeki Kimliksiz Adam</title>
       <description>1 Aralık 1948 sabahı Avustralya'nın Somerton Sahili'nde etiketleri kesilmiş takım elbisesiyle ölü bulunan bir adam, gizli cebinden çıkan Ömer Hayyam'ın Rubaiyat'ından yırtılmış 'Tamam Shud' notu, çözülemeyen beş satırlık şifre ve 74 yıl sonra gelen şaşırtıcı DNA gerçeği. Carl Webb'in kimliği bulundu ama o gece sahilde ne olduğu hâlâ faili meçhul.</description>
