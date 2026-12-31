@@ -5,7 +5,7 @@
     <link>https://2xdod.github.io/faili-mechul-geceler</link>
     <language>tr</language>
     <description>Karanlıkta kalmış gerçek suç dosyaları, çözülemeyen gizemler ve tarihe gömülmüş faili meçhul vakalar. Her hafta yeni bir dosya.</description>
-    <lastBuildDate>Thu, 31 Dec 2026 07:52:54 +0300</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 10:20:18 +0300</lastBuildDate>
     <atom:link href="https://2xdod.github.io/faili-mechul-geceler/karanlik-dosya.xml" rel="self" type="application/rss+xml" />
     <itunes:author>Podcast Stüdyosu</itunes:author>
     <itunes:type>episodic</itunes:type>
@@ -26,6 +26,72 @@
       <guid isPermaLink="false">karanlik-dosya-ep-007</guid>
       <pubDate>Thu, 31 Dec 2026 07:52:54 +0300</pubDate>
       <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-007/007-tamam-shud-somerton-sahilindeki-kimliksiz-adam.mp3" length="15439687" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>Var Olmayan Adres: Julia Wallace Cinayeti</title>
+      <description>1931 yılında Liverpool’da Julia Wallace evinde öldürüldü. Kocası William, cinayet sırasında kimliği belirsiz bir müşterinin verdiği adresi arıyordu. Bir telefon mesajı, bulunamayan bir sokak ve sonradan bozulan bir mahkûmiyet üzerinden, kanıt ile ihtimal arasındaki sınırı izleyen bir bölüm.</description>
+      <itunes:summary>1931 yılında Liverpool’da Julia Wallace evinde öldürüldü. Kocası William, cinayet sırasında kimliği belirsiz bir müşterinin verdiği adresi arıyordu. Bir telefon mesajı, bulunamayan bir sokak ve sonradan bozulan bir mahkûmiyet üzerinden, kanıt ile ihtimal arasındaki sınırı izleyen bir bölüm.</itunes:summary>
+      <itunes:episode>6</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:21:21</itunes:duration>
+      <guid isPermaLink="false">006536eb-ef4d-41b0-948b-c23c2ca5afb2</guid>
+      <pubDate>Sun, 01 Nov 2026 21:05:22 GMT</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-006/006-var-olmayan-adres-julia-wallace-cinayeti.mp3" length="20493312" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>D. B. Cooper: Uçaktan Sonra Gelen Sessizlik</title>
+      <description>1971 yılında bir yolcu uçağını kaçıran, fidyeyi aldıktan sonra paraşütle atlayan ve bir daha kesin olarak teşhis edilemeyen D. B. Cooper’ın dosyası. Kısa bir uçuşun, yıllar boyunca kapanmayan bir soruşturmaya dönüşmesinin hikâyesi.</description>
+      <itunes:summary>1971 yılında bir yolcu uçağını kaçıran, fidyeyi aldıktan sonra paraşütle atlayan ve bir daha kesin olarak teşhis edilemeyen D. B. Cooper’ın dosyası. Kısa bir uçuşun, yıllar boyunca kapanmayan bir soruşturmaya dönüşmesinin hikâyesi.</itunes:summary>
+      <itunes:episode>5</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:22:24</itunes:duration>
+      <guid isPermaLink="false">ea41a73d-70d4-4298-ad82-1bd58897e481</guid>
+      <pubDate>Sun, 25 Oct 2026 21:05:21 GMT</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-005/005-d-b-cooper-ucaktan-sonra-gelen-sessizlik.mp3" length="21508992" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>Tylenol Cinayetleri: Kapalı Kutudaki Tehlike</title>
+      <description>1982 sonbaharında Chicago ve çevresinde yedi kişi, siyanürle zehirlenmiş Tylenol kapsüllerini aldıktan sonra öldü. Bu bölüm, ölümler arasındaki bağlantının kurulmasını, ülke çapındaki geri çağırmayı, soruşturmanın çıkmazlarını ve ilaç ambalajlarını değiştiren çözülememiş vakayı izliyor.</description>
+      <itunes:summary>1982 sonbaharında Chicago ve çevresinde yedi kişi, siyanürle zehirlenmiş Tylenol kapsüllerini aldıktan sonra öldü. Bu bölüm, ölümler arasındaki bağlantının kurulmasını, ülke çapındaki geri çağırmayı, soruşturmanın çıkmazlarını ve ilaç ambalajlarını değiştiren çözülememiş vakayı izliyor.</itunes:summary>
+      <itunes:episode>4</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:22:14</itunes:duration>
+      <guid isPermaLink="false">f8de702c-2b31-4175-875b-e0b5d685de30</guid>
+      <pubDate>Sun, 18 Oct 2026 21:05:14 GMT</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-004/004-tylenol-cinayetleri-kapali-kutudaki-tehlike.mp3" length="21339264" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>Hinterkaifeck: Çiftlikte Kalan Sessizlik</title>
+      <description>1922 yılında Bavyera’daki Hinterkaifeck çiftliğinde altı kişi öldürüldü. Günler sonra ortaya çıkarılan cinayetler, olaydan önce anlatılan tuhaflıklar ve failin çiftlikte kalmış olabileceği ihtimaliyle birlikte araştırıldı. Bu bölüm, dosyanın bilinenlerini sonradan büyüyen söylentilerden ayırarak soruşturmanın neden kesin bir sonuca ulaşamadığını ele alıyor.</description>
+      <itunes:summary>1922 yılında Bavyera’daki Hinterkaifeck çiftliğinde altı kişi öldürüldü. Günler sonra ortaya çıkarılan cinayetler, olaydan önce anlatılan tuhaflıklar ve failin çiftlikte kalmış olabileceği ihtimaliyle birlikte araştırıldı. Bu bölüm, dosyanın bilinenlerini sonradan büyüyen söylentilerden ayırarak soruşturmanın neden kesin bir sonuca ulaşamadığını ele alıyor.</itunes:summary>
+      <itunes:episode>3</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:21:40</itunes:duration>
+      <guid isPermaLink="false">4b798efb-23e8-4871-8e0f-e61669f6f4ed</guid>
+      <pubDate>Sun, 11 Oct 2026 21:05:04 GMT</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-003/003-hinterkaifeck-ciftlikte-kalan-sessizlik.mp3" length="20793600" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>Boş Çerçeveler: Gardner Müzesi Soygunu</title>
+      <description>18 Mart 1990 gecesi Boston’daki Isabella Stewart Gardner Müzesi’ne polis kılığında giren iki kişi, on üç eseri alarak kayboldu. Bu bölüm, gece görevlilerinin etkisiz hâle getirilmesinden yıllar sonra açıklanan soruşturma bulgularına kadar uzanan süreci, doğrulanmış bilgilerle iddiaları birbirinden ayırarak anlatıyor.</description>
+      <itunes:summary>18 Mart 1990 gecesi Boston’daki Isabella Stewart Gardner Müzesi’ne polis kılığında giren iki kişi, on üç eseri alarak kayboldu. Bu bölüm, gece görevlilerinin etkisiz hâle getirilmesinden yıllar sonra açıklanan soruşturma bulgularına kadar uzanan süreci, doğrulanmış bilgilerle iddiaları birbirinden ayırarak anlatıyor.</itunes:summary>
+      <itunes:episode>2</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:21:05</itunes:duration>
+      <guid isPermaLink="false">114d2ffc-2d24-44e9-aa58-4e34617d121a</guid>
+      <pubDate>Sun, 04 Oct 2026 21:05:45 GMT</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-002/002-bos-cerceveler-gardner-muzesi-soygunu.mp3" length="20240640" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>Jack the Ripper: Whitechapel Cinayetleri ve Çözülemeyen Kimlik</title>
+      <description>1888 sonbaharında Londra’nın Whitechapel bölgesinde öldürülen beş kadının yaşamları, cinayetlerin kronolojisi, dönemin soruşturması ve kimliği hâlâ kanıtlanamayan failin ardında kalan sorular.</description>
+      <itunes:summary>1888 sonbaharında Londra’nın Whitechapel bölgesinde öldürülen beş kadının yaşamları, cinayetlerin kronolojisi, dönemin soruşturması ve kimliği hâlâ kanıtlanamayan failin ardında kalan sorular.</itunes:summary>
+      <itunes:episode>1</itunes:episode>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>00:25:26</itunes:duration>
+      <guid isPermaLink="false">15f7aba2-ce75-4cf0-abf7-b2fb1fefafe2</guid>
+      <pubDate>Wed, 23 Sep 2026 20:51:54 GMT</pubDate>
+      <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-001/001-jack-the-ripper-whitechapel-cinayetleri.mp3" length="24414336" type="audio/mpeg" />
     </item>
   </channel>
 </rss>

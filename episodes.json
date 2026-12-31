@@ -15,76 +15,106 @@
   "episodes": [
     {
       "number": 1,
-      "title": "Jack the Ripper: Whitechapel Cinayetleri",
+      "title": "Jack the Ripper: Whitechapel Cinayetleri ve Çözülemeyen Kimlik",
       "pub_date": "2026-09-23",
-      "duration": "25:25",
+      "duration": "00:25:26",
       "topic_keywords": [
         "Jack the Ripper",
         "Whitechapel",
         "Londra",
         "1888"
-      ]
+      ],
+      "summary": "1888 sonbaharında Londra’nın Whitechapel bölgesinde öldürülen beş kadının yaşamları, cinayetlerin kronolojisi, dönemin soruşturması ve kimliği hâlâ kanıtlanamayan failin ardında kalan sorular.",
+      "guid": "15f7aba2-ce75-4cf0-abf7-b2fb1fefafe2",
+      "pub_date_rfc2822": "Wed, 23 Sep 2026 20:51:54 GMT",
+      "size_bytes": 24414336,
+      "audio_url": "https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-001/001-jack-the-ripper-whitechapel-cinayetleri.mp3"
     },
     {
       "number": 2,
       "title": "Boş Çerçeveler: Gardner Müzesi Soygunu",
       "pub_date": "2026-10-05",
-      "duration": "21:05",
+      "duration": "00:21:05",
       "topic_keywords": [
         "Isabella Stewart Gardner Museum",
         "Boston",
         "1990",
         "sanat soygunu"
-      ]
+      ],
+      "summary": "18 Mart 1990 gecesi Boston’daki Isabella Stewart Gardner Müzesi’ne polis kılığında giren iki kişi, on üç eseri alarak kayboldu. Bu bölüm, gece görevlilerinin etkisiz hâle getirilmesinden yıllar sonra açıklanan soruşturma bulgularına kadar uzanan süreci, doğrulanmış bilgilerle iddiaları birbirinden ayırarak anlatıyor.",
+      "guid": "114d2ffc-2d24-44e9-aa58-4e34617d121a",
+      "pub_date_rfc2822": "Sun, 04 Oct 2026 21:05:45 GMT",
+      "size_bytes": 20240640,
+      "audio_url": "https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-002/002-bos-cerceveler-gardner-muzesi-soygunu.mp3"
     },
     {
       "number": 3,
       "title": "Hinterkaifeck: Çiftlikte Kalan Sessizlik",
       "pub_date": "2026-10-12",
-      "duration": "21:39",
+      "duration": "00:21:40",
       "topic_keywords": [
         "Hinterkaifeck",
         "Almanya",
         "1922",
         "çiftlik cinayeti"
-      ]
+      ],
+      "summary": "1922 yılında Bavyera’daki Hinterkaifeck çiftliğinde altı kişi öldürüldü. Günler sonra ortaya çıkarılan cinayetler, olaydan önce anlatılan tuhaflıklar ve failin çiftlikte kalmış olabileceği ihtimaliyle birlikte araştırıldı. Bu bölüm, dosyanın bilinenlerini sonradan büyüyen söylentilerden ayırarak soruşturmanın neden kesin bir sonuca ulaşamadığını ele alıyor.",
+      "guid": "4b798efb-23e8-4871-8e0f-e61669f6f4ed",
+      "pub_date_rfc2822": "Sun, 11 Oct 2026 21:05:04 GMT",
+      "size_bytes": 20793600,
+      "audio_url": "https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-003/003-hinterkaifeck-ciftlikte-kalan-sessizlik.mp3"
     },
     {
       "number": 4,
       "title": "Tylenol Cinayetleri: Kapalı Kutudaki Tehlike",
       "pub_date": "2026-10-19",
-      "duration": "22:13",
+      "duration": "00:22:14",
       "topic_keywords": [
         "Chicago Tylenol",
         "1982",
         "siyanür",
         "zehirleme"
-      ]
+      ],
+      "summary": "1982 sonbaharında Chicago ve çevresinde yedi kişi, siyanürle zehirlenmiş Tylenol kapsüllerini aldıktan sonra öldü. Bu bölüm, ölümler arasındaki bağlantının kurulmasını, ülke çapındaki geri çağırmayı, soruşturmanın çıkmazlarını ve ilaç ambalajlarını değiştiren çözülememiş vakayı izliyor.",
+      "guid": "f8de702c-2b31-4175-875b-e0b5d685de30",
+      "pub_date_rfc2822": "Sun, 18 Oct 2026 21:05:14 GMT",
+      "size_bytes": 21339264,
+      "audio_url": "https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-004/004-tylenol-cinayetleri-kapali-kutudaki-tehlike.mp3"
     },
     {
       "number": 5,
       "title": "D. B. Cooper: Uçaktan Sonra Gelen Sessizlik",
       "pub_date": "2026-10-26",
-      "duration": "22:24",
+      "duration": "00:22:24",
       "topic_keywords": [
         "D. B. Cooper",
         "1971",
         "uçak kaçırma",
         "paraşüt"
-      ]
+      ],
+      "summary": "1971 yılında bir yolcu uçağını kaçıran, fidyeyi aldıktan sonra paraşütle atlayan ve bir daha kesin olarak teşhis edilemeyen D. B. Cooper’ın dosyası. Kısa bir uçuşun, yıllar boyunca kapanmayan bir soruşturmaya dönüşmesinin hikâyesi.",
+      "guid": "ea41a73d-70d4-4298-ad82-1bd58897e481",
+      "pub_date_rfc2822": "Sun, 25 Oct 2026 21:05:21 GMT",
+      "size_bytes": 21508992,
+      "audio_url": "https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-005/005-d-b-cooper-ucaktan-sonra-gelen-sessizlik.mp3"
     },
     {
       "number": 6,
       "title": "Var Olmayan Adres: Julia Wallace Cinayeti",
       "pub_date": "2026-11-02",
-      "duration": "21:20",
+      "duration": "00:21:21",
       "topic_keywords": [
         "Julia Wallace",
         "William Herbert Wallace",
         "Liverpool",
         "1931",
         "Menlove Gardens East"
-      ]
+      ],
+      "summary": "1931 yılında Liverpool’da Julia Wallace evinde öldürüldü. Kocası William, cinayet sırasında kimliği belirsiz bir müşterinin verdiği adresi arıyordu. Bir telefon mesajı, bulunamayan bir sokak ve sonradan bozulan bir mahkûmiyet üzerinden, kanıt ile ihtimal arasındaki sınırı izleyen bir bölüm.",
+      "guid": "006536eb-ef4d-41b0-948b-c23c2ca5afb2",
+      "pub_date_rfc2822": "Sun, 01 Nov 2026 21:05:22 GMT",
+      "size_bytes": 20493312,
+      "audio_url": "https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-006/006-var-olmayan-adres-julia-wallace-cinayeti.mp3"
     },
     {
       "number": 7,
