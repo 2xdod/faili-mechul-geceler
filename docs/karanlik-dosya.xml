@@ -4,8 +4,8 @@
     <title>Faili Meçhul Geceler</title>
     <link>https://2xdod.github.io/faili-mechul-geceler</link>
     <language>tr</language>
-    <description>Karanlıkta kalmış gerçek suç dosyaları, çözülemeyen gizemler ve tarihe gömülmüş faili meçhul vakalar. Her hafta yeni bir dosya.</description>
-    <lastBuildDate>Fri, 01 Jan 2027 19:34:14 +0300</lastBuildDate>
+    <description>Karanlıkta kalmış gerçek suç dosyaları, çözülemeyen gizemler ve tarihe gömülmüş faili meçhul vakalar. Her Perşembe ve Pazar yeni bir dosya.</description>
+    <lastBuildDate>Sat, 02 Jan 2027 02:57:15 +0300</lastBuildDate>
     <atom:link href="https://2xdod.github.io/faili-mechul-geceler/karanlik-dosya.xml" rel="self" type="application/rss+xml" />
     <itunes:author>Podcast Stüdyosu</itunes:author>
     <itunes:type>episodic</itunes:type>
@@ -22,7 +22,7 @@
       <itunes:summary>24 Aralık 1945 Noel gecesi Batı Virginia'nın Fayetteville kasabasında çıkan yangında iki katlı bir ahşap ev küle döndü. Anne, baba ve dört çocuk kaçmayı başardı; ancak diğer beş kardeşin tek bir kemik parçası bile bulunamadı. Kesilen telefon hattı, kayıp merdiven, çalışmayan kamyonlar, 1949 Smithsonian kazısından çıkan yanmamış omurlar ve 22 yıl sonra Kentucky'den gelen gizemli fotoğraf... Sodder çocukları o gece alevlerde mi kayboldu, yoksa karanlıkta kaçırıldı mı?</itunes:summary>
       <itunes:episode>8</itunes:episode>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:duration>18:09</itunes:duration>
+      <itunes:duration>00:18:09</itunes:duration>
       <guid isPermaLink="false">karanlik-dosya-ep-008</guid>
       <pubDate>Thu, 31 Dec 2026 20:38:59 +0300</pubDate>
       <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-008/008-kul-olmayan-gece-sodder-cocuklari.mp3" length="18469147" type="audio/mpeg" />
@@ -33,7 +33,7 @@
       <itunes:summary>1 Aralık 1948 sabahı Avustralya'nın Somerton Sahili'nde etiketleri kesilmiş takım elbisesiyle ölü bulunan bir adam, gizli cebinden çıkan Ömer Hayyam'ın Rubaiyat'ından yırtılmış 'Tamam Shud' notu, çözülemeyen beş satırlık şifre ve 74 yıl sonra gelen şaşırtıcı DNA gerçeği. Carl Webb'in kimliği bulundu ama o gece sahilde ne olduğu hâlâ faili meçhul.</itunes:summary>
       <itunes:episode>7</itunes:episode>
       <itunes:explicit>false</itunes:explicit>
-      <itunes:duration>14:58</itunes:duration>
+      <itunes:duration>00:14:58</itunes:duration>
       <guid isPermaLink="false">karanlik-dosya-ep-007</guid>
       <pubDate>Thu, 31 Dec 2026 07:52:54 +0300</pubDate>
       <enclosure url="https://github.com/2xdod/faili-mechul-geceler/releases/download/ep-007/007-tamam-shud-somerton-sahilindeki-kimliksiz-adam.mp3" length="15416676" type="audio/mpeg" />
