@@ -1,0 +1,276 @@
+{
+  "generated_at": "2027-01-02T02:25:00+03:00",
+  "cadence": "Sunday & Thursday 21:00 Europe/Istanbul",
+  "scheduled_episodes": [
+    {
+      "number": 9,
+      "slug": "dyatlov_gecidi",
+      "title": "İçeriden Kesilen Çadır: Dyatlov Geçidi Vakası",
+      "topic_brief": "Şubat 1959, Sovyetler Birliği Ural Dağları (Kholat Syakhl). Igor Dyatlov liderliğindeki 9 deneyimli kayakçının eksi otuz derecede içeriden bıçakla kesilmiş çadırlarını yalınayak terk etmesi, açıklanamayan iç kırıklar, dil ve göz kayıpları, radyasyon izleri ve 2019-2020 Rus savcılık raporu ile hâlâ açıklanamayan çelişkiler.",
+      "release_at": "2027-01-03T21:00:00+03:00",
+      "script_file": "scripts_text/ep009_dyatlov_gecidi.txt",
+      "meta_file": "scripts_text/ep009_meta.json"
+    },
+    {
+      "number": 10,
+      "slug": "isdal_kadini",
+      "title": "Buz Vadisindeki Kimliksiz Yabancı: Isdal Kadını",
+      "topic_brief": "Kasım 1970, Bergen, Norveç (Isdalen / Ölüm Vadisi). Kıyafet etiketleri kesilmiş yanmış kadın cesedi, tren istasyonundaki iki bavuldan çıkan peruklar, şifreli seyahat notları, sekiz farklı sahte kimlik, 2016 izotop/diş analizleri ve Soğuk Savaş casusluk şüphesi.",
+      "release_at": "2027-01-07T21:00:00+03:00",
+      "script_file": "scripts_text/ep010_isdal_kadini.txt",
+      "meta_file": "scripts_text/ep010_meta.json"
+    },
+    {
+      "number": 11,
+      "slug": "elisa_lam_cecil_oteli",
+      "title": "Asansördeki Son Dört Dakika: Elisa Lam Dosyası",
+      "topic_brief": "Ocak-Şubat 2013, Los Angeles Cecil Oteli. Kanadalı öğrenci Elisa Lam'in asansör güvenlik kamerasındaki tuhaf hareketleri, görünmeyen biriyle konuşur gibi davranması, on dokuz gün sonra çatıdaki su deposunda bulunması, kapak/alarm çelişkileri ve tıbbi bulgular.",
+      "release_at": "2027-01-10T21:00:00+03:00",
+      "script_file": "scripts_text/ep011_elisa_lam_cecil_oteli.txt",
+      "meta_file": "scripts_text/ep011_meta.json"
+    },
+    {
+      "number": 12,
+      "slug": "zodiac_katili",
+      "title": "Gazeteye Gönderilen Şifreler: Zodiac Katili",
+      "topic_brief": "1968-1969 Kuzey Kaliforniya cinayetleri, San Francisco gazetelerine gönderilen şifreli mektuplar (408 ve 2020'de çözülen 340 karakterlik Z340 şifresi), Paul Stine cinayeti, polis devriyesinin yanından yürüyüp geçme iddiası, Arthur Leigh Allen ve hâlâ çözülemeyen Z13 kimlik şifresi.",
+      "release_at": "2027-01-14T21:00:00+03:00",
+      "script_file": "scripts_text/ep012_zodiac_katili.txt",
+      "meta_file": "scripts_text/ep012_meta.json"
+    },
+    {
+      "number": 13,
+      "slug": "yuba_county_beslisi",
+      "title": "Karlı Dağdaki Erzak Dolu Kulübe: Yuba County Beşlisi",
+      "topic_brief": "Şubat 1978, Kaliforniya. Basketbol maçından dönen beş gencin (Gary Mathias, Ted Weiher, Jack Madruga, Bill Sterling, Jack Huett) rotalarından sapıp dağ yolunda sağlam arabalarını terk etmesi, aylar sonra bulunan kulübede tonlarca konserve ve odun varken Ted Weiher'in açlık ve donmadan ölmesi ve Gary Mathias'ın hiç bulunamaması.",
+      "release_at": "2027-01-17T21:00:00+03:00",
+      "script_file": "scripts_text/ep013_yuba_county_beslisi.txt",
+      "meta_file": "scripts_text/ep013_meta.json"
+    },
+    {
+      "number": 14,
+      "slug": "mary_celeste",
+      "title": "Okyanusun Ortasındaki Boş Sofra: Mary Celeste Hayalet Gemisi",
+      "topic_brief": "Aralık 1872, Atlantik Okyanusu (Azor Adaları açıkları). Kaptan Benjamin Briggs, eşi, küçük kızı ve yedi mürettebatın sapasağlam, erzak dolu gemiyi tek filikayla terk edip kaybolması; seyir defterindeki son kayıt, dokuz boş endüstriyel alkol fıçısı ve tarihin en büyük deniz gizemi.",
+      "release_at": "2027-01-21T21:00:00+03:00",
+      "script_file": "scripts_text/ep014_mary_celeste.txt",
+      "meta_file": "scripts_text/ep014_meta.json"
+    },
+    {
+      "number": 15,
+      "slug": "black_dahlia_elizabeth_short",
+      "title": "Karanlık Bulvar: Elizabeth Short ve Kara Yıldız Cinayeti",
+      "topic_brief": "Ocak 1947, Los Angeles Leimert Park. Yirmi iki yaşındaki Elizabeth Short'un cerrahi hassasiyetle ikiye bölünmüş ve kanı tamamen temizlenmiş bedeni, gazetelere gönderilen kişisel eşyalarıyla dolu paket, yüzlerce sahte itiraf ve George Hodel başta olmak üzere şüpheliler.",
+      "release_at": "2027-01-24T21:00:00+03:00",
+      "script_file": "scripts_text/ep015_black_dahlia_elizabeth_short.txt",
+      "meta_file": "scripts_text/ep015_meta.json"
+    },
+    {
+      "number": 16,
+      "slug": "flannan_adalari_feneri",
+      "title": "Durmuş Saatler ve Kayıp Bekçiler: Flannan Adaları Deniz Feneri",
+      "topic_brief": "Aralık 1900, İskoçya açıklarındaki ıssız Eilean Mòr adası. Üç fener bekçisinin (Thomas Marshall, James Ducat, Donald MacArthur) kilitli kapılar, içeride bırakılmış bir muşamba ceket ve durmuş saatler ardında hiçbir iz bırakmadan kaybolması.",
+      "release_at": "2027-01-28T21:00:00+03:00",
+      "script_file": "scripts_text/ep016_flannan_adalari_feneri.txt",
+      "meta_file": "scripts_text/ep016_meta.json"
+    },
+    {
+      "number": 17,
+      "slug": "oda_1046_roland_owen",
+      "title": "Oda Bin Kırk Altı: Artemus Ogletree Cinayeti",
+      "topic_brief": "Ocak 1935, Kansas City Hotel President. 'Roland T. Owen' sahte adıyla eşyasız odaya yerleşen genç adam, 'Don' adlı gizemli kişi, karanlık odadaki tuhaf diyaloglar, bağlanıp ağır yaralanmış halde bulunması, cenaze masraflarını ödeyen imzasız para ve 'Love Forever, Louise' çiçek notu.",
+      "release_at": "2027-01-31T21:00:00+03:00",
+      "script_file": "scripts_text/ep017_oda_1046_roland_owen.txt",
+      "meta_file": "scripts_text/ep017_meta.json"
+    },
+    {
+      "number": 18,
+      "slug": "jennifer_fairgate_oslo",
+      "title": "Kilitli Odadaki Kimliksiz Kadın: Oslo Plaza Vakası",
+      "topic_brief": "Haziran 1995, Oslo Plaza Oteli 2805 numaralı oda. 'Jennifer Fairgate' takma adı, Belçika'da var olmayan Verlaine adresi, içeriden çift kilitli odada seri numarası silinmiş Browning tabancayla ölüm, ellerde sıfır kan ve sıfır barut izi, kesilmiş kıyafet etiketleri.",
+      "release_at": "2027-02-04T21:00:00+03:00",
+      "script_file": "scripts_text/ep018_jennifer_fairgate_oslo.txt",
+      "meta_file": "scripts_text/ep018_meta.json"
+    },
+    {
+      "number": 19,
+      "slug": "maura_murray",
+      "title": "Karlı Virajdaki On Dakika: Maura Murray'nin Kayboluşu",
+      "topic_brief": "Şubat 2004, New Hampshire Route 112. Hemşirelik öğrencisi Maura Murray'nin üniversiteden ani ayrılışı, kar yığınına çarpan arabası, yoldan geçen otobüs şoförünün 'polis çağırma' ricasından sadece birkaç dakika sonra karda tek bir ayak izi bırakmadan kaybolması.",
+      "release_at": "2027-02-07T21:00:00+03:00",
+      "script_file": "scripts_text/ep019_maura_murray.txt",
+      "meta_file": "scripts_text/ep019_meta.json"
+    },
+    {
+      "number": 20,
+      "slug": "the_watcher_657_boulevard",
+      "title": "Evinizi İzliyorum: Altı Yüz Elli Yedi Boulevard Mektupları",
+      "topic_brief": "Haziran 2014, Westfield, New Jersey. Derek ve Maria Broaddus çiftinin yeni satın aldığı tarihi eve daha taşınmadan 'The Watcher' (Gözcü) imzasıyla gelen ürkütücü mektuplar, çocuklarına 'genç kan' diye hitap edilmesi, DNA ve komşu soruşturmaları.",
+      "release_at": "2027-02-11T21:00:00+03:00",
+      "script_file": "scripts_text/ep020_the_watcher_657_boulevard.txt",
+      "meta_file": "scripts_text/ep020_meta.json"
+    },
+    {
+      "number": 21,
+      "slug": "springfield_uclusu",
+      "title": "Kırık Lamba ve Açık Televizyon: Springfield Üçlüsü",
+      "topic_brief": "Haziran 1992, Springfield, Missouri. Mezuniyet gecesinin sabahında Sherrill Levitt, kızı Suzie Streeter ve arkadaşı Stacy McCall'un çantaları, arabaları, sigaraları ve köpekleri evdeyken aynı anda buharlaşması, silinen telesekreter mesajı.",
+      "release_at": "2027-02-14T21:00:00+03:00",
+      "script_file": "scripts_text/ep021_springfield_uclusu.txt",
+      "meta_file": "scripts_text/ep021_meta.json"
+    },
+    {
+      "number": 22,
+      "slug": "circleville_mektup_yazari",
+      "title": "Kasabayı Gözetleyen Gölge: Circleville Mektupları",
+      "topic_brief": "1976-1994 Circleville, Ohio. Okul otobüsü şoförü Mary Gillespie ve yüzlerce kasaba sakinine gönderilen tehdit mektupları, Ron Gillespie'nin şüpheli kazası, tabelanın arkasına kurulan bubi tuzaklı tabanca, Paul Freshour mahkûmiyeti ama hapisteyken bile mektupların devam etmesi.",
+      "release_at": "2027-02-18T21:00:00+03:00",
+      "script_file": "scripts_text/ep022_circleville_mektup_yazari.txt",
+      "meta_file": "scripts_text/ep022_meta.json"
+    },
+    {
+      "number": 23,
+      "slug": "kursun_maskeler_vintem",
+      "title": "Tepedeki Kurşun Maskeler: Vintém Tepesi Vakası",
+      "topic_brief": "Ağustos 1966, Niterói, Brezilya. İki elektronik teknisyeninin (Manoel Pereira da Cruz ve Miguel José Viana) yağmurluk ve takım elbiseyle, gözlerinde el yapımı kurşun maskelerle ölü bulunması ve yanlarındaki 'Saat dört buçukta belirlenen yerde ol, altı buçukta kapsülleri yut' yazılı not.",
+      "release_at": "2027-02-21T21:00:00+03:00",
+      "script_file": "scripts_text/ep023_kursun_maskeler_vintem.txt",
+      "meta_file": "scripts_text/ep023_meta.json"
+    },
+    {
+      "number": 24,
+      "slug": "max_headroom_korsani",
+      "title": "Canlı Yayındaki Maskeli Korsan: Max Headroom Sinyal Baskını",
+      "topic_brief": "22 Kasım 1987, Chicago. WGN-TV ve WTTW televizyon kanallarının uydu/verici frekansının yüksek güçlü mikrodalga vericiyle ele geçirilmesi, kauçuk Max Headroom maskeli kişinin bozuk sesli tuhaf yayını ve FCC/FBI soruşturmasının hâlâ kimseyi bulamaması.",
+      "release_at": "2027-02-25T21:00:00+03:00",
+      "script_file": "scripts_text/ep024_max_headroom_korsani.txt",
+      "meta_file": "scripts_text/ep024_meta.json"
+    },
+    {
+      "number": 25,
+      "slug": "kutudaki_cocuk_philadelphia",
+      "title": "Altmış Beş Yıl Sonra Gelen İsim: Philadelphia Kutudaki Çocuk",
+      "topic_brief": "Şubat 1957, Philadelphia Fox Chase. Karton bir beşik kutusunda battaniyeye sarılı bulunan küçük çocuk, mezar taşına yazılan 'Amerika'nın Bilinmeyen Çocuğu', Aralık 2022'de DNA ile Joseph Augustus Zarelli olduğunun açıklanması ama onu kimin öldürdüğünün hâlâ faili meçhul kalması.",
+      "release_at": "2027-02-28T21:00:00+03:00",
+      "script_file": "scripts_text/ep025_kutudaki_cocuk_philadelphia.txt",
+      "meta_file": "scripts_text/ep025_meta.json"
+    },
+    {
+      "number": 26,
+      "slug": "bella_wych_elm",
+      "title": "Ağacın İçindeki İskelet: Bella'yı Karaağaca Kim Koydu?",
+      "topic_brief": "Nisan 1943, Hagley Ormanı, İngiltere. Dört çocuğun oyuk bir karaağacın (Wych Elm) gövdesinde ağzına kumaş tıkılmış bir kadın kafatası bulması ve aylar sonra Birmingham duvarlarında beliren tebeşir yazıları: 'Who put Bella in the Wych Elm?'",
+      "release_at": "2027-03-04T21:00:00+03:00",
+      "script_file": "scripts_text/ep026_bella_wych_elm.txt",
+      "meta_file": "scripts_text/ep026_meta.json"
+    },
+    {
+      "number": 27,
+      "slug": "ricky_mccormick_sifresi",
+      "title": "Cepteki İki Şifreli Kâğıt: Ricky McCormick Cinayeti",
+      "topic_brief": "Haziran 1999, St. Charles County, Missouri. Mısır tarlasında bulunan kırk bir yaşındaki Ricky McCormick'in pantolon cebinden çıkan otuz satırlık karmaşık harf-rakam kriptogramları ve FBI Kriptanaliz Birimi'nin kamuoyundan yardım istemesine rağmen çözülemeyen notlar.",
+      "release_at": "2027-03-07T21:00:00+03:00",
+      "script_file": "scripts_text/ep027_ricky_mccormick_sifresi.txt",
+      "meta_file": "scripts_text/ep027_meta.json"
+    },
+    {
+      "number": 28,
+      "slug": "lars_mittank",
+      "title": "Havalimanından Ormana Koşuş: Lars Mittank'ın Kayboluşu",
+      "topic_brief": "Temmuz 2014, Varna, Bulgaristan. Kulak zarı yaralanması nedeniyle arkadaşlarından ayrı kalan Alman turist Lars Mittank'ın gece otelden kaçışı, annesine 'dört kişi peşimde' telefonu ve havalimanı doktor muayenesinde aniden tüm eşyalarını bırakıp tel örgülerden atlayarak kaybolması.",
+      "release_at": "2027-03-11T21:00:00+03:00",
+      "script_file": "scripts_text/ep028_lars_mittank.txt",
+      "meta_file": "scripts_text/ep028_meta.json"
+    },
+    {
+      "number": 29,
+      "slug": "asha_degree",
+      "title": "Fırtınalı Gecedeki Küçük Sırt Çantası: Asha Degree Dosyası",
+      "topic_brief": "14 Şubat 2000, Shelby, Kuzey Karolina. Dokuz yaşındaki Asha Degree'nin gece yarısı sağanak yağmurda çantasını hazırlayıp evden sessizce çıkması, otoyolda kamyon şoförlerince görülmesi, bir kulübedeki eşyalar ve bir yıl sonra kırk kilometre uzakta çift çöp poşetine sarılı bulunan çantası.",
+      "release_at": "2027-03-14T21:00:00+03:00",
+      "script_file": "scripts_text/ep029_asha_degree.txt",
+      "meta_file": "scripts_text/ep029_meta.json"
+    },
+    {
+      "number": 30,
+      "slug": "bodom_golu_cinayetleri",
+      "title": "Çadırın Dışındaki Gölge: Bodom Gölü Cinayetleri",
+      "topic_brief": "Haziran 1960, Espoo, Finlandiya. Göl kıyısında kamp yapan dört gencin gece çadır ipleri kesilerek dışarıdan bıçak ve taşla saldırıya uğraması; üç ölüm, ağır yaralı kurtulan Nils Gustafsson, saklanan ayakkabılar, 2004'teki şok tutuklama ve beraat.",
+      "release_at": "2027-03-18T21:00:00+03:00",
+      "script_file": "scripts_text/ep030_bodom_golu_cinayetleri.txt",
+      "meta_file": "scripts_text/ep030_meta.json"
+    },
+    {
+      "number": 31,
+      "slug": "jonbenet_ramsey",
+      "title": "Merdivendeki Üç Sayfalık Mektup: JonBenét Ramsey Dosyası",
+      "topic_brief": "Aralık 1996, Boulder, Colorado. Evin merdiveninde bulunan üç sayfalık el yazısı fidye mektubu (tam olarak babanın ikramiyesi olan yüz on sekiz bin dolar), yedi saat sonra evin bodrumunda bulunan küçük JonBenét ve eşleşmeyen yabancı erkek DNA'sı.",
+      "release_at": "2027-03-21T21:00:00+03:00",
+      "script_file": "scripts_text/ep031_jonbenet_ramsey.txt",
+      "meta_file": "scripts_text/ep031_meta.json"
+    },
+    {
+      "number": 32,
+      "slug": "kremers_ve_froon_panama",
+      "title": "Karanlıkta Çekilen Doksan Fotoğraf: Panama Ormanı Gizemi",
+      "topic_brief": "Nisan 2014, Boquete, Panama. Hollandalı gezginler Kris Kremers ve Lisanne Froon'un El Pianista patikasında kaybolması, günler boyunca PIN girilmeden açılan telefonlar ve kayboluştan yedi gün sonra gece yarısı ormanda flaşla çekilen doksan gizemli fotoğraf.",
+      "release_at": "2027-03-25T21:00:00+03:00",
+      "script_file": "scripts_text/ep032_kremers_ve_froon_panama.txt",
+      "meta_file": "scripts_text/ep032_meta.json"
+    },
+    {
+      "number": 33,
+      "slug": "sneha_anne_philip",
+      "title": "On Eylül Gecesinin Son Görüntüsü: Doktor Sneha Anne Philip",
+      "topic_brief": "10-11 Eylül 2001, Manhattan, New York. Dünya Ticaret Merkezi yakınlarında yaşayan doktor Sneha Anne Philip'in 10 Eylül akşamı alışveriş mağazası kamerasındaki son görüntüsü; saldırılarda kurtarma yaparken mi hayatını kaybetti, yoksa bir gece önce mi ortadan kayboldu?",
+      "release_at": "2027-03-28T21:00:00+03:00",
+      "script_file": "scripts_text/ep033_sneha_anne_philip.txt",
+      "meta_file": "scripts_text/ep033_meta.json"
+    },
+    {
+      "number": 34,
+      "slug": "roanoke_kayip_koloni",
+      "title": "Ağaca Kazınan Tek Kelime: Roanoke Kayıp Kolonisi",
+      "topic_brief": "1587-1590 Kuzey Karolina, Roanoke Adası. Vali John White üç yıl sonra tedarik gemisiyle döndüğünde yüz on beş yerleşimcinin tek bir mezar ya da çatışma izi olmadan evlerini söküp gitmiş olması ve direğe kazınan tek şifre: CROATOAN.",
+      "release_at": "2027-04-01T21:00:00+03:00",
+      "script_file": "scripts_text/ep034_roanoke_kayip_koloni.txt",
+      "meta_file": "scripts_text/ep034_meta.json"
+    },
+    {
+      "number": 35,
+      "slug": "alcatraz_1962_kacisi",
+      "title": "Yağmurluktan Yapılan Sal: Alcatraz'dan Son Kaçış",
+      "topic_brief": "Haziran 1962, San Francisco Körfezi. Frank Morris ile John ve Clarence Anglin kardeşlerin sabun ve saçtan maket kafalar yapıp elli yağmurluktan diktikleri salla buzlu sulara açılması; yıllar sonra anneye gelen çiçekler ve 2013 FBI mektubu.",
+      "release_at": "2027-04-04T21:00:00+03:00",
+      "script_file": "scripts_text/ep035_alcatraz_1962_kacisi.txt",
+      "meta_file": "scripts_text/ep035_meta.json"
+    },
+    {
+      "number": 36,
+      "slug": "lord_lucan_kacisi",
+      "title": "Bodrumdaki Karanlık ve Buharlaşan Aristokrat: Lord Lucan Dosyası",
+      "topic_brief": "Kasım 1974, Londra Belgravia. Çocukların dadısı Sandra Rivett'ın karanlık bodrumda yanlışlıkla öldürülmesi, Lady Lucan'ın yaralı kaçışı, Newhaven limanında kanlı bırakılan kiralık Ford Corsair ve İngiliz Lordu Richard Bingham'ın bir gecede izsiz kayboluşu.",
+      "release_at": "2027-04-08T21:00:00+03:00",
+      "script_file": "scripts_text/ep036_lord_lucan_kacisi.txt",
+      "meta_file": "scripts_text/ep036_meta.json"
+    },
+    {
+      "number": 37,
+      "slug": "kaz_ii_hayalet_katamaran",
+      "title": "Çalışan Motor, Boş Güverte: Kaz İki Hayalet Katamaranı",
+      "topic_brief": "Nisan 2007, Büyük Set Resifi, Avustralya. Üç denizcinin (Derek Batten, Peter ve James Tunstead) denize açılmasından üç gün sonra katamaranın motoru çalışır, dizüstü bilgisayarı açık, masada tabaklar hazır ama güvertede tek bir kişi olmadan bulunması.",
+      "release_at": "2027-04-11T21:00:00+03:00",
+      "script_file": "scripts_text/ep037_kaz_ii_hayalet_katamaran.txt",
+      "meta_file": "scripts_text/ep037_meta.json"
+    },
+    {
+      "number": 38,
+      "slug": "monster_with_21_faces_glico",
+      "title": "Yirmi Bir Yüzlü Canavar: Glico-Morinaga Şantaj Dosyası",
+      "topic_brief": "1984-1985 Japonya. Glico şirket başkanı Katsuhisa Ezaki'nin kaçırılışı, market raflarına 'zehirli' uyarısıyla bırakılan şekerlemeler, polisle alay eden mektuplar, otoyol takibinden kaçan 'Tilki Gözlü Adam' ve polisin tek bir kişiyi bile yakalayamaması.",
+      "release_at": "2027-04-15T21:00:00+03:00",
+      "script_file": "scripts_text/ep038_monster_with_21_faces_glico.txt",
+      "meta_file": "scripts_text/ep038_meta.json"
+    }
+  ]
+}

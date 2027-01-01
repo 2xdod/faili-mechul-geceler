@@ -1,0 +1,42 @@
+name: Scheduled Podcast RSS Publisher
+
+on:
+  schedule:
+    # Her Pazar ve Persembe 18:02 UTC (21:02 Europe/Istanbul)
+    - cron: "2 18 * * 0,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unlock-scheduled-episodes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rebuild RSS for newly unlocked episodes
+        run: |
+          python scripts/build_rss.py \
+            --episodes episodes.json \
+            --output docs/karanlik-dosya.xml \
+            --base-url https://2xdod.github.io/faili-mechul-geceler \
+            --only-if-changed
+
+      - name: Commit and push updated RSS feed
+        run: |
+          if [ -n "$(git status --porcelain docs/karanlik-dosya.xml)" ]; then
+            git config user.name "Faili Mechul Publisher Bot"
+            git config user.email "actions@github.com"
+            git add docs/karanlik-dosya.xml
+            git commit -m "Auto-publish scheduled episode to RSS feed"
+            git push origin main
+          else
+            echo "No newly unlocked episode at this timestamp."
+          fi
