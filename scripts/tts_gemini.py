@@ -62,7 +62,8 @@ def parse_dialogue_turns(text: str) -> list[tuple[str, str]]:
         elif turns:
             # Continuation paragraph of the current speaker
             spk, prev = turns[-1]
-            turns[-1] = (spk, f"{prev} {re.sub(r'\\s+', ' ', line)}")
+            clean_line = re.sub(r"\s+", " ", line)
+            turns[-1] = (spk, f"{prev} {clean_line}")
     speakers = {s for s, _ in turns}
     return turns if len(speakers) >= 2 else []
 
