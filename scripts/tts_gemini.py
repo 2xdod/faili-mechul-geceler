@@ -1,5 +1,6 @@
 import argparse
 import concurrent.futures
+import io
 import json
 import os
 import re
@@ -10,6 +11,7 @@ import wave
 from pathlib import Path
 
 import imageio_ffmpeg
+import numpy as np
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -115,6 +117,43 @@ def synthesize_chunk(
     raise RuntimeError("Unreachable")
 
 
+def extract_pcm_and_sr(raw: bytes, default_sr: int = 24000) -> tuple[np.ndarray, int]:
+    """Decode WAV (stripping RIFF header and trailing C2PA/IPTC metadata chunks) or raw 16-bit PCM."""
+    if raw[:4] == b"RIFF" and raw[8:12] == b"WAVE":
+        with wave.open(io.BytesIO(raw), "rb") as wf:
+            sr = wf.getframerate()
+            channels = wf.getnchannels()
+            sampwidth = wf.getsampwidth()
+            frames = wf.readframes(wf.getnframes())
+        if sampwidth != 2:
+            raise ValueError(f"Beklenmeyen sample width: {sampwidth}")
+        arr = np.frombuffer(frames, dtype=np.int16).astype(np.float32) / 32768.0
+        if channels > 1:
+            arr = arr.reshape(-1, channels).mean(axis=1)
+        return arr, sr
+
+    # Fallback: raw 16-bit mono PCM
+    even_len = len(raw) - (len(raw) % 2)
+    arr = np.frombuffer(raw[:even_len], dtype=np.int16).astype(np.float32) / 32768.0
+    return arr, default_sr
+
+
+def apply_smooth_edges(arr: np.ndarray, sr: int, fade_in_ms: float = 15.0, fade_out_ms: float = 25.0) -> np.ndarray:
+    """Remove DC offset and apply short cosine fade-in/out to prevent splice clicks."""
+    if arr.size == 0:
+        return arr
+    arr = arr - float(np.mean(arr))
+    n_in = min(int(sr * fade_in_ms / 1000.0), arr.size // 4)
+    n_out = min(int(sr * fade_out_ms / 1000.0), arr.size // 4)
+    if n_in > 1:
+        ramp_in = 0.5 * (1.0 - np.cos(np.linspace(0.0, np.pi, n_in, dtype=np.float32)))
+        arr[:n_in] *= ramp_in
+    if n_out > 1:
+        ramp_out = 0.5 * (1.0 + np.cos(np.linspace(0.0, np.pi, n_out, dtype=np.float32)))
+        arr[-n_out:] *= ramp_out
+    return np.clip(arr, -0.99, 0.99)
+
+
 def master_pcm_to_mp3(
     pcm_chunks: list[bytes],
     out_mp3: Path,
@@ -123,8 +162,20 @@ def master_pcm_to_mp3(
     pause_sec: float = 0.55,
 ) -> dict:
     sample_rate = 24000
-    silence = b"\x00\x00" * int(sample_rate * pause_sec)
-    joined_pcm = silence.join(pcm_chunks)
+    decoded_segments: list[np.ndarray] = []
+    for raw in pcm_chunks:
+        arr, sr = extract_pcm_and_sr(raw, default_sr=sample_rate)
+        sample_rate = sr
+        decoded_segments.append(apply_smooth_edges(arr, sample_rate))
+
+    silence = np.zeros(int(sample_rate * pause_sec), dtype=np.float32)
+    pieces: list[np.ndarray] = []
+    for i, seg in enumerate(decoded_segments):
+        pieces.append(seg)
+        if i < len(decoded_segments) - 1:
+            pieces.append(silence)
+    full_audio = np.concatenate(pieces) if pieces else np.zeros(1, dtype=np.float32)
+    joined_pcm = (np.clip(full_audio, -1.0, 1.0) * 32767.0).astype(np.int16).tobytes()
 
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
