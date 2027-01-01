@@ -21,7 +21,15 @@ from mutagen.mp3 import MP3
 ROOT = Path(r"f:\Podcast\Faili_Mechul")
 COVER_JPG = ROOT / "docs" / "cover" / "karanlik-dosya-artwork-3000.jpg"
 DEFAULT_MODEL = "gemini-3.8-flash-tts"
-DEFAULT_VOICE = "Charon"
+DEFAULT_NARRATOR_VOICE = "Charon"
+DEFAULT_HOST_VOICE = "Kore"
+
+SPEAKER_STYLES = {
+    "Anlatıcı": "Sakin, tok, gizemli ve gerilimli gece yarısı belgesel anlatıcısı",
+    "Sunucu": "Ciddi, meraklı, sakin ve akıcı true crime podcast sunucusu",
+}
+
+SPEAKER_LINE_RE = re.compile(r"^(Sunucu|Anlatıcı|Anlatici)\s*:\s*(.+)$")
 
 
 def get_client() -> genai.Client:
@@ -38,7 +46,54 @@ def get_client() -> genai.Client:
     )
 
 
-def split_chunks(text: str, max_chars: int = 1950) -> list[str]:
+def parse_dialogue_turns(text: str) -> list[tuple[str, str]]:
+    """Parse 'Sunucu: ...' / 'Anlatıcı: ...' dialogue turns. Returns empty list if single-speaker."""
+    turns: list[tuple[str, str]] = []
+    for raw_line in text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        m = SPEAKER_LINE_RE.match(line)
+        if m:
+            spk = "Anlatıcı" if m.group(1) in ("Anlatıcı", "Anlatici") else "Sunucu"
+            body = re.sub(r"\s+", " ", m.group(2).strip())
+            if body:
+                turns.append((spk, body))
+        elif turns:
+            # Continuation paragraph of the current speaker
+            spk, prev = turns[-1]
+            turns[-1] = (spk, f"{prev} {re.sub(r'\\s+', ' ', line)}")
+    speakers = {s for s, _ in turns}
+    return turns if len(speakers) >= 2 else []
+
+
+def split_dialogue_chunks(turns: list[tuple[str, str]], max_chars: int = 1950) -> list[list[tuple[str, str]]]:
+    """Group dialogue turns into chunks <= max_chars, preferring to split right before a Sunucu turn."""
+    chunks: list[list[tuple[str, str]]] = []
+    buf: list[tuple[str, str]] = []
+    buf_len = 0
+
+    for spk, body in turns:
+        turn_len = len(body) + 12
+        # Prefer starting a new chunk on a Sunucu question when buffer is already substantial
+        if buf and spk == "Sunucu" and buf_len >= int(max_chars * 0.65):
+            chunks.append(buf)
+            buf = [(spk, body)]
+            buf_len = turn_len
+            continue
+        if buf and buf_len + turn_len > max_chars:
+            chunks.append(buf)
+            buf = [(spk, body)]
+            buf_len = turn_len
+        else:
+            buf.append((spk, body))
+            buf_len += turn_len
+    if buf:
+        chunks.append(buf)
+    return chunks
+
+
+def split_single_chunks(text: str, max_chars: int = 1950) -> list[str]:
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
     chunks: list[str] = []
     buf = ""
@@ -58,8 +113,9 @@ def split_chunks(text: str, max_chars: int = 1950) -> list[str]:
 
 def synthesize_chunk(
     client: genai.Client,
-    text: str,
-    voice: str,
+    chunk: str | list[tuple[str, str]],
+    narrator_voice: str,
+    host_voice: str,
     model: str,
     idx: int,
     total: int,
@@ -68,31 +124,68 @@ def synthesize_chunk(
 ) -> bytes:
     if cache_file and cache_file.exists() and cache_file.stat().st_size > 1000:
         audio_bytes = cache_file.read_bytes()
-        dur_s = len(audio_bytes) / (24000 * 2)
-        print(f"  [{idx}/{total}] ONBELLEKTEN {dur_s:.1f}s ses yuklendi")
+        arr, sr = extract_pcm_and_sr(audio_bytes)
+        print(f"  [{idx}/{total}] ONBELLEKTEN {len(arr) / sr:.1f}s ses yuklendi")
         return audio_bytes
 
-    config = types.GenerateContentConfig(
-        response_modalities=["AUDIO"],
-        speech_config=types.SpeechConfig(
-            voice_config=types.VoiceConfig(
-                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice)
+    if isinstance(chunk, list):
+        parts = [
+            types.Part(
+                text=txt,
+                speech_metadata=types.SpeechMetadata(
+                    speaker=spk,
+                    style=SPEAKER_STYLES.get(spk, SPEAKER_STYLES["Anlatıcı"]),
+                ),
             )
-        ),
-    )
+            for spk, txt in chunk
+        ]
+        contents = types.Content(role="user", parts=parts)
+        config = types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                language_code="tr-TR",
+                multi_speaker_voice_config=types.MultiSpeakerVoiceConfig(
+                    speaker_voice_configs=[
+                        types.SpeakerVoiceConfig(
+                            speaker="Anlatıcı",
+                            voice_config=types.VoiceConfig(
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=narrator_voice)
+                            ),
+                        ),
+                        types.SpeakerVoiceConfig(
+                            speaker="Sunucu",
+                            voice_config=types.VoiceConfig(
+                                prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=host_voice)
+                            ),
+                        ),
+                    ]
+                ),
+            ),
+        )
+    else:
+        contents = chunk
+        config = types.GenerateContentConfig(
+            response_modalities=["AUDIO"],
+            speech_config=types.SpeechConfig(
+                language_code="tr-TR",
+                voice_config=types.VoiceConfig(
+                    prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=narrator_voice)
+                ),
+            ),
+        )
 
     for attempt in range(1, max_retries + 1):
         t0 = time.time()
         try:
             response = client.models.generate_content(
                 model=model,
-                contents=text,
+                contents=contents,
                 config=config,
             )
-            parts = response.candidates[0].content.parts
+            resp_parts = response.candidates[0].content.parts
             audio_bytes = b"".join(
                 p.inline_data.data
-                for p in parts
+                for p in resp_parts
                 if getattr(p, "inline_data", None) and p.inline_data.data
             )
             if not audio_bytes:
@@ -100,8 +193,8 @@ def synthesize_chunk(
             if cache_file:
                 cache_file.parent.mkdir(parents=True, exist_ok=True)
                 cache_file.write_bytes(audio_bytes)
-            dur_s = len(audio_bytes) / (24000 * 2)
-            print(f"  [{idx}/{total}] {dur_s:.1f}s ses uretildi ({time.time() - t0:.1f}s)")
+            arr, sr = extract_pcm_and_sr(audio_bytes)
+            print(f"  [{idx}/{total}] {len(arr) / sr:.1f}s ses uretildi ({time.time() - t0:.1f}s)")
             return audio_bytes
         except Exception as exc:
             err_str = str(exc)
@@ -132,17 +225,27 @@ def extract_pcm_and_sr(raw: bytes, default_sr: int = 24000) -> tuple[np.ndarray,
             arr = arr.reshape(-1, channels).mean(axis=1)
         return arr, sr
 
-    # Fallback: raw 16-bit mono PCM
     even_len = len(raw) - (len(raw) % 2)
     arr = np.frombuffer(raw[:even_len], dtype=np.int16).astype(np.float32) / 32768.0
     return arr, default_sr
 
 
-def apply_smooth_edges(arr: np.ndarray, sr: int, fade_in_ms: float = 15.0, fade_out_ms: float = 25.0) -> np.ndarray:
-    """Remove DC offset and apply short cosine fade-in/out to prevent splice clicks."""
+def apply_smooth_edges(
+    arr: np.ndarray,
+    sr: int,
+    target_rms: float | None = None,
+    fade_in_ms: float = 15.0,
+    fade_out_ms: float = 25.0,
+) -> np.ndarray:
+    """Remove DC offset, gently match chunk RMS loudness, and apply short cosine fades."""
     if arr.size == 0:
         return arr
     arr = arr - float(np.mean(arr))
+    if target_rms and target_rms > 1e-4:
+        rms = float(np.sqrt(np.mean(arr * arr)))
+        if rms > 1e-4:
+            gain = float(np.clip(target_rms / rms, 0.70, 1.42))  # +/- 3 dB max
+            arr = arr * gain
     n_in = min(int(sr * fade_in_ms / 1000.0), arr.size // 4)
     n_out = min(int(sr * fade_out_ms / 1000.0), arr.size // 4)
     if n_in > 1:
@@ -159,14 +262,18 @@ def master_pcm_to_mp3(
     out_mp3: Path,
     title: str,
     episode_num: int,
-    pause_sec: float = 0.55,
+    pause_sec: float = 0.65,
 ) -> dict:
     sample_rate = 24000
-    decoded_segments: list[np.ndarray] = []
+    raw_arrays: list[np.ndarray] = []
     for raw in pcm_chunks:
         arr, sr = extract_pcm_and_sr(raw, default_sr=sample_rate)
         sample_rate = sr
-        decoded_segments.append(apply_smooth_edges(arr, sample_rate))
+        raw_arrays.append(arr)
+
+    rms_vals = [float(np.sqrt(np.mean(a * a))) for a in raw_arrays if a.size > 0]
+    median_rms = float(np.median(rms_vals)) if rms_vals else None
+    decoded_segments = [apply_smooth_edges(a, sample_rate, target_rms=median_rms) for a in raw_arrays]
 
     silence = np.zeros(int(sample_rate * pause_sec), dtype=np.float32)
     pieces: list[np.ndarray] = []
@@ -244,41 +351,40 @@ def master_pcm_to_mp3(
 
 
 def main():
-    p = argparse.ArgumentParser(description="Gemini API TTS podcast uretici")
+    p = argparse.ArgumentParser(description="Gemini API TTS podcast uretici (tekli ve 2 kisilik diyalog)")
     p.add_argument("--script", required=True, type=Path, help="Senaryo .txt dosyasi")
-    p.add_argument("--out", required=True, type=Path, help="Cikti .mp3 dosyasi (veya --sample icin klasor)")
+    p.add_argument("--out", required=True, type=Path, help="Cikti .mp3 dosyasi")
     p.add_argument("--title", default="Faili Meçhul Geceler")
-    p.add_argument("--episode", type=int, default=7)
-    p.add_argument("--voice", default=DEFAULT_VOICE, help="Gemini hazir ses adi (orn. Charon, Fenrir, Orus)")
+    p.add_argument("--episode", type=int, default=9)
+    p.add_argument("--voice", default=DEFAULT_NARRATOR_VOICE, help="Anlatici sesi (varsayilan: Charon)")
+    p.add_argument("--host-voice", default=DEFAULT_HOST_VOICE, help="Sunucu sesi (varsayilan: Kore)")
     p.add_argument("--model", default=DEFAULT_MODEL)
     p.add_argument("--workers", type=int, default=1, help="Es zamanli istek sayisi (Free Tier icin 1 onerilir)")
     p.add_argument("--max-chars", type=int, default=1950)
-    p.add_argument(
-        "--sample-voices",
-        default="",
-        help="Virgulle ayrilmis ses adlari icin ilk paragraftan kisa onizleme uret (orn. Charon,Fenrir,Orus)",
-    )
     args = p.parse_args()
 
     client = get_client()
     script_text = args.script.read_text(encoding="utf-8")
 
-    if args.sample_voices:
-        first_para = re.split(r"\n\s*\n", script_text.strip())[0].strip()
-        voices = [v.strip() for v in args.sample_voices.split(",") if v.strip()]
-        args.out.mkdir(parents=True, exist_ok=True)
-        for v in voices:
-            print(f"[SAMPLE] Ses: {v} ...")
-            pcm = synthesize_chunk(client, first_para, v, args.model, 1, 1)
-            out_file = args.out / f"sample_{v.lower()}.mp3"
-            meta = master_pcm_to_mp3([pcm], out_file, f"Test - {v}", args.episode)
-            print(f"  -> {meta['mp3']} ({meta['duration']})")
-        return
+    turns = parse_dialogue_turns(script_text)
+    if turns:
+        chunks: list = split_dialogue_chunks(turns, max_chars=args.max_chars)
+        mode_tag = f"duo_{args.voice}_{args.host_voice}"
+        print(
+            f"[TTS] 2 KISILIK DIYALOG | {len(script_text.split())} kelime | "
+            f"{len(turns)} replik -> {len(chunks)} parca | model={args.model} | "
+            f"Anlatici={args.voice}, Sunucu={args.host_voice}"
+        )
+    else:
+        chunks = split_single_chunks(script_text, max_chars=args.max_chars)
+        mode_tag = f"solo_{args.voice}"
+        print(
+            f"[TTS] TEK ANLATICI | {len(script_text.split())} kelime -> "
+            f"{len(chunks)} parca | model={args.model} | ses={args.voice}"
+        )
 
-    chunks = split_chunks(script_text, max_chars=args.max_chars)
     safe_model = re.sub(r"[^a-zA-Z0-9_-]+", "_", args.model)
-    cache_dir = args.out.parent / ".cache" / f"{args.out.stem}_{safe_model}_{args.voice}_c{args.max_chars}"
-    print(f"[TTS] {len(script_text.split())} kelime -> {len(chunks)} parca | model={args.model} | ses={args.voice}")
+    cache_dir = args.out.parent / ".cache" / f"{args.out.stem}_{safe_model}_{mode_tag}_c{args.max_chars}"
 
     t_start = time.time()
     results: list[bytes | None] = [None] * len(chunks)
@@ -290,6 +396,7 @@ def main():
                 client,
                 ch,
                 args.voice,
+                args.host_voice,
                 args.model,
                 i + 1,
                 len(chunks),
