@@ -123,7 +123,7 @@ def main():
                     "--model",
                     active_model,
                     "--max-chars",
-                    "1950",
+                    "2800",
                     "--workers",
                     "1",
                 ],
